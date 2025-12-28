@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>爱好 · 某自苟活二十余年</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header
+      class="wrap"
+      style="display: flex; align-items: center; justify-content: space-between"
+    >
+      <h1>我的爱好</h1>
+      <div style="margin-left: 1rem; font-weight: 600">Z先生的博客</div>
+      <nav class="nav-group">
+        <a href="index.html">封面</a>
+        <a href="home.html">主页</a>
+        <a href="posts.html">学习笔记</a>
+        <a href="hobbies.html" aria-current="page">爱好</a>
+        <a href="skills.html">技能</a>
+      </nav>
+      <div class="theme-switch-container">
+        <input
+          type="checkbox"
+          id="themeToggle"
+          class="theme-switch"
+          aria-label="切换主题"
+        />
+        <label
+          for="themeToggle"
+          class="theme-switch-label"
+          aria-hidden="true"
+        ></label>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>摄影与影像</h2>
+        <p>
+          摄影帮我观察世界的细节。记录光影、街头瞬间与旅途风景，是我长期坚持的爱好之一。
+        </p>
+      </section>
+
+      <section class="card" style="margin-top: 1rem">
+        <h2>阅读与写作</h2>
+        <p>
+          喜欢读散文、技术文章与产品思考；写作是整理思路、沉淀经验的方式，我会把感想与教程发布到小站。
+        </p>
+      </section>
+
+      <section class="card" style="margin-top: 1rem">
+        <h2>城市漫步与咖啡</h2>
+        <p>
+          简单的城市漫步和一杯咖啡能带来不一样的灵感，这类放空的时刻很宝贵。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © ZFH · 技术博客 <span class="site-version">v1.0.0</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const toggle = document.getElementById("themeToggle");
+        function setTheme(mode) {
+          document.body.classList.toggle("day", mode === "day");
+          document.body.classList.toggle("night", mode === "night");
+          localStorage.setItem("theme", mode);
+          toggle.checked = mode === "day";
+        }
+        function initTheme() {
+          const stored = localStorage.getItem("theme");
+          if (stored === "day" || stored === "night") {
+            setTheme(stored);
+            return;
+          }
+          const hour = new Date().getHours();
+          const isDay = hour >= 7 && hour < 19;
+          setTheme(isDay ? "day" : "night");
+        }
+        toggle.addEventListener("change", function () {
+          setTheme(toggle.checked ? "day" : "night");
+        });
+        initTheme();
+      })();
+    </script>
+  </body>
+</html>

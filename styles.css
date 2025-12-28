@@ -1,0 +1,587 @@
+:root {
+  --bg-1: #071024;
+  --bg-2: #071420;
+  --day-bg-1: #f7fafc;
+  --day-bg-2: #eef2ff;
+  --card-night: rgba(255, 255, 255, 0.08);
+  --card-day: rgba(12, 18, 36, 0.06);
+  --muted-night: rgba(255, 255, 255, 0.92);
+  --muted-day: rgba(10, 20, 40, 0.92);
+  --muted: var(--muted-night);
+  --accent: #60a5fa;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Microsoft YaHei",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+/* 夜间 */
+body.night {
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: #fff;
+  --muted: var(--muted-night);
+}
+body.night .card {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.night nav a {
+  color: var(--muted-night);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* 白天 */
+body.day {
+  background: linear-gradient(180deg, var(--day-bg-1), var(--day-bg-2));
+  color: #091129;
+  --muted: var(--muted-day);
+}
+body.day .card {
+  background: #ffffff;
+  color: #091129;
+  border: 1px solid rgba(9, 17, 41, 0.06);
+  box-shadow: 0 8px 24px rgba(9, 17, 41, 0.06);
+}
+body.day nav a {
+  color: var(--muted-day);
+  background: rgba(9, 17, 41, 0.03);
+  border: 1px solid rgba(9, 17, 41, 0.03);
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+/* 强制头部首行布局（所有控件在一行） */
+header > .wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(8, 12, 20, 0.6);
+}
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.lead,
+p.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+nav a {
+  text-decoration: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+}
+
+main {
+  padding: 2rem 0;
+}
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+.grid.cols-2 {
+  grid-template-columns: 1fr 320px;
+  align-items: start;
+}
+.card {
+  padding: 1.25rem;
+  border-radius: 12px;
+}
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+}
+.section-sub {
+  color: var(--muted);
+  margin: 0 0 0.9rem;
+}
+
+.section-title {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* 导航组样式 */
+.nav-group {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+nav a {
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+nav a:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+/* 当前页高亮 */
+nav a[aria-current="page"],
+.nav-group a.current {
+  font-weight: 700;
+  border-color: rgba(96, 165, 250, 0.12);
+  background: linear-gradient(
+    90deg,
+    rgba(96, 165, 250, 0.045),
+    rgba(139, 92, 246, 0.03)
+  );
+}
+
+/* 在 header 中提升导航对比度（覆盖全局较柔和的样式） */
+header .nav-group a {
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+body.day header .nav-group a {
+  background: rgba(9, 17, 41, 0.06);
+  color: rgba(9, 17, 41, 0.9);
+  border: 1px solid rgba(9, 17, 41, 0.06);
+}
+body.night header .nav-group a {
+  /* 使用浅色按钮背景并配深色文字以提升对比度（夜间场景下仍可读） */
+  background: rgba(255, 255, 255, 0.12);
+  color: #071122;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 当前页与悬停时更明显的对比 */
+header .nav-group a[aria-current="page"],
+header .nav-group a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.12);
+}
+
+/* 主题切换（开关样式） */
+.theme-switch-container {
+  margin-left: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+}
+/* 隐藏真实复选框 */
+.theme-switch {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.theme-switch-label {
+  display: inline-block;
+  width: 56px;
+  height: 32px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.06)
+  );
+  position: relative;
+  cursor: pointer;
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.theme-switch-label::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.16);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+/* 日/夜提示图标 */
+.theme-switch-label::before {
+  content: "☀";
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  opacity: 0.95;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.theme-switch:checked + .theme-switch-label::before {
+  content: "🌙";
+  left: auto;
+  right: 8px;
+}
+/* 选中（白天）状态 */
+.theme-switch:checked + .theme-switch-label {
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  border-color: rgba(96, 165, 250, 0.12);
+}
+.theme-switch:checked + .theme-switch-label::after {
+  transform: translateX(24px);
+}
+/* 日/夜微调 */
+body.day .theme-switch-label {
+  background: rgba(9, 17, 41, 0.06);
+  border-color: rgba(9, 17, 41, 0.06);
+}
+body.day .theme-switch-label::after {
+  background: #fff;
+}
+body.night .theme-switch-label {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+body.night .theme-switch-label::after {
+  background: #071122;
+}
+/* 可访问焦点 */
+.theme-switch:focus + .theme-switch-label {
+  outline: 3px solid rgba(96, 165, 250, 0.14);
+  outline-offset: 3px;
+}
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.skill {
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+.hobby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.contact a {
+  text-decoration: none;
+}
+
+/* Button-like link */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.12);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.95;
+}
+footer {
+  padding: 2rem 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (min-width: 880px) {
+  .wrap {
+    padding: 3rem 1rem;
+  }
+}
+@media (max-width: 880px) {
+  .grid.cols-2 {
+    grid-template-columns: 1fr;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-width: 520px) {
+  .wrap {
+    padding: 1rem;
+  }
+  .card {
+    padding: 0.9rem;
+  }
+}
+
+/* 文章列表与卡片样式 */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.15rem;
+}
+.post-card {
+  padding: 1.1rem;
+  border-radius: 12px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+  color: inherit;
+}
+.post-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
+}
+body.day .post-card {
+  background: #f8fafc;
+  border-color: rgba(9, 17, 41, 0.08);
+  color: #071122;
+  box-shadow: 0 8px 20px rgba(9, 17, 41, 0.04);
+}
+body.night .post-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.98);
+}
+.post-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.02rem;
+}
+.post-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.post-card .post-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.post-card .excerpt {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+}
+
+/* 本地笔记表单与操作 */
+.note-form input,
+.note-form textarea {
+  background: transparent;
+  color: inherit;
+}
+.note-list .post-card {
+  border-radius: 10px;
+}
+.note-actions .btn {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* 单篇文章正文样式 */
+.article {
+  max-width: 780px;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+.article h1,
+.article h2,
+.article h3 {
+  margin-top: 1.1rem;
+}
+.article p {
+  margin-bottom: 0.9rem;
+}
+
+/* 强化文章正文对比度（日/夜模式） */
+.article {
+  padding: 1.6rem;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+}
+
+body.day .article {
+  background: #f4f7fb;
+  color: #071122;
+  border: 1px solid rgba(9, 17, 41, 0.06);
+  box-shadow: 0 18px 40px rgba(9, 17, 41, 0.06);
+}
+
+body.night .article {
+  background: rgba(3, 8, 18, 0.92);
+  color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* 标题与元信息对比调整 */
+.article h1,
+.article h2,
+.article h3 {
+  color: inherit;
+  font-weight: 700;
+}
+.post-meta {
+  color: var(--muted);
+}
+.article p {
+  color: inherit;
+}
+
+/* 移动端排版与间距优化 */
+html {
+  font-size: 16px;
+}
+@media (max-width: 520px) {
+  html {
+    font-size: 15px;
+  }
+  .wrap {
+    padding: 0.9rem;
+  }
+  header {
+    padding: 0.6rem 0 1rem;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .brand h1 {
+    font-size: 1rem;
+  }
+  h1 {
+    font-size: clamp(1.4rem, 6vw, 2.4rem);
+  }
+  h2 {
+    font-size: 1.05rem;
+  }
+  .card {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+  .post-card {
+    padding: 0.9rem;
+  }
+  .posts {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .btn {
+    padding: 0.72rem 1rem;
+    font-size: 0.96rem;
+  }
+  nav.nav-group {
+    gap: 0.4rem;
+  }
+  nav a {
+    padding: 0.6rem 0.8rem;
+  }
+}
+
+/* 焦点与可触控目标（可访问性） */
+a:focus,
+.btn:focus,
+nav a:focus {
+  outline: 3px solid rgba(96, 165, 250, 0.14);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* 确保文章标题链接可点击区域更大 */
+.post-card h3 a {
+  display: inline-block;
+  padding: 0.08rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 搜索框样式（header 小搜索） */
+.search input {
+  padding: 0.42rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: inherit;
+}
+.day .search input {
+  border-color: rgba(9, 17, 41, 0.06);
+  background: rgba(9, 17, 41, 0.02);
+}
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+.day .search input::placeholder {
+  color: rgba(9, 17, 41, 0.45);
+}
+
+/* 代码块与行内代码样式 */
+code,
+pre,
+kbd {
+  font-family: SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Microsoft YaHei",
+    monospace;
+}
+code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.12rem 0.28rem;
+  border-radius: 6px;
+  font-size: 0.95em;
+}
+pre {
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #e6eef8;
+  margin: 1rem 0;
+}
+body.day pre {
+  background: #0f1724;
+  color: #e9f0ff;
+}
+body.night pre {
+  background: rgba(2, 6, 23, 0.7);
+}
+
+/* 页脚版本小标签 */
+.site-version {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}

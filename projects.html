@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="ZFH 的项目经历：项目简介、职责与技术要点。"
+    />
+    <title>项目经历 · 技术博客 · ZFH</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <div class="avatar">Z</div>
+          <div>
+            <h1>Z先生的博客</h1>
+            <p class="lead">项目经历汇总，记录职责与关键成果。</p>
+          </div>
+        </div>
+        <nav class="nav-group">
+          <a href="index.html">封面</a>
+          <a href="home.html">主页</a>
+          <a href="posts.html">学习笔记</a>
+          <a href="hobbies.html">爱好</a>
+          <a href="skills.html">技能</a>
+        </nav>
+        <form
+          class="search"
+          action="projects.html"
+          method="get"
+          role="search"
+          style="margin-left: 0.8rem"
+        >
+          <input name="q" placeholder="搜索项目" aria-label="搜索项目" />
+        </form>
+        <div class="theme-switch-container">
+          <input
+            type="checkbox"
+            id="themeToggle"
+            class="theme-switch"
+            aria-label="切换主题"
+          />
+          <label
+            for="themeToggle"
+            class="theme-switch-label"
+            aria-hidden="true"
+          ></label>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>项目经历</h2>
+        <div class="posts" style="margin-top: 0.8rem">
+          <article class="post-card" id="netease-comments">
+            <h3>网易云评论爬虫</h3>
+            <div class="post-meta">技术栈：Python · BeautifulSoup · Pandas</div>
+            <p class="excerpt">
+              开发用于自动提取网易云音乐评论的爬虫，使用 BeautifulSoup
+              进行页面解析，将评论数据保存为 CSV，并基于 Pandas
+              进行数据清洗与可视化报告生成，提升了数据处理能力。
+            </p>
+          </article>
+
+          <article class="post-card" id="contract-management">
+            <h3>合同违约管理系统</h3>
+            <div class="post-meta">技术栈：Python · Flask · HTML/CSS</div>
+            <p class="excerpt">
+              设计并实现违约申请、违约认定、违约记录检索与统计等功能，负责前端页面与后端交互、系统测试与用户反馈收集，提升了项目的稳定性与易用性。<br /><a
+                href="https://github.com/fanghaoZZ/-Web-python-"
+                target="_blank"
+                >GitHub 仓库</a
+              >
+            </p>
+          </article>
+
+          <article class="post-card" id="internet-cafe">
+            <h3>网吧管理系统</h3>
+            <div class="post-meta">技术栈：Python · MySQL · HTML/CSS</div>
+            <p class="excerpt">
+              参与网吧管理系统开发，负责用户管理和订单处理模块，支持实时数据更新和统计分析，提升管理效率与用户体验。
+            </p>
+          </article>
+
+          <article class="post-card" id="openharmony-cooking">
+            <h3>基于 OpenHarmony 的爱做饭 APP</h3>
+            <div class="post-meta">技术栈：ArkTS · ArkUI</div>
+            <p class="excerpt">
+              参与开发菜谱查找、营养分析、购物清单与烹饪提醒等功能，使用 ArkTS
+              与 ArkUI 在 OpenHarmony 平台实现跨设备体验。<br /><a
+                href="https://github.com/fanghaoZZ/-OpenHarmony-APP"
+                target="_blank"
+                >GitHub 仓库</a
+              >
+            </p>
+          </article>
+
+          <article class="post-card" id="body-measurement">
+            <h3>人体尺寸测量及试衣视频制作项目</h3>
+            <div class="post-meta">角色：参与者 · 技术：计算机视觉</div>
+            <p class="excerpt">
+              在导师指导下参与基于照片的人体尺寸测量项目，负责数据采集与处理，结合图像处理算法提取尺寸并协助制作试衣视频，提升了图像处理与视频编辑能力。
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © ZFH · 技术博客 <span class="site-version">v1.0.0</span>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        const toggle = document.getElementById("themeToggle");
+        function setTheme(mode) {
+          document.body.classList.toggle("day", mode === "day");
+          document.body.classList.toggle("night", mode === "night");
+          localStorage.setItem("theme", mode);
+          toggle.checked = mode === "day";
+        }
+        function initTheme() {
+          const stored = localStorage.getItem("theme");
+          if (stored === "day" || stored === "night") {
+            setTheme(stored);
+            return;
+          }
+          const hour = new Date().getHours();
+          const isDay = hour >= 7 && hour < 19;
+          setTheme(isDay ? "day" : "night");
+        }
+        toggle.addEventListener("change", function () {
+          setTheme(toggle.checked ? "day" : "night");
+        });
+        initTheme();
+      })();
+    </script>
+  </body>
+</html>

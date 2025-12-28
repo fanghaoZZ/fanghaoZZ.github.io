@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>技能 · 某自苟活二十余年</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header
+      class="wrap"
+      style="display: flex; align-items: center; justify-content: space-between"
+    >
+      <h1>技能</h1>
+      <div style="margin-left: 1rem; font-weight: 600">Z先生的博客</div>
+      <nav class="nav-group">
+        <a href="index.html">封面</a>
+        <a href="home.html">主页</a>
+        <a href="posts.html">学习笔记</a>
+        <a href="hobbies.html">爱好</a>
+        <a href="skills.html" aria-current="page">技能</a>
+      </nav>
+      <div class="theme-switch-container">
+        <input
+          type="checkbox"
+          id="themeToggle"
+          class="theme-switch"
+          aria-label="切换主题"
+        />
+        <label
+          for="themeToggle"
+          class="theme-switch-label"
+          aria-hidden="true"
+        ></label>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>技术栈</h2>
+        <div class="skill-list">
+          <ul style="margin: 0; padding-left: 1.1rem">
+            <li>
+              <strong>语言：</strong>熟悉 HTML、CSS、JavaScript，了解
+              C、C++、Python
+            </li>
+            <li>
+              <strong>框架：</strong>熟悉 Vue 3
+              与现代前端框架开发，具备前后端分离项目经验
+            </li>
+            <li>
+              <strong>工程化：</strong>精通 Vite 构建工具链，熟悉 Vite
+              插件开发与 Git 工作流
+            </li>
+            <li>
+              <strong>数据库管理：</strong>精通 SQL
+              Server，擅长数据库设计、优化与查询性能提升
+            </li>
+            <li>
+              <strong>版本控制：</strong>熟练使用
+              Git，能处理合并冲突并管理多分支开发
+            </li>
+            <li>
+              <strong>操作系统：</strong>掌握 Harmony OS，熟悉
+              ArkTS、ArkUI，并能使用 DevEco Studio 开发
+            </li>
+            <li>
+              <strong>计算机网络：</strong>具备扎实的网络知识（OSI 模型、TCP/IP
+              等）
+            </li>
+            <li>
+              <strong>软技能：</strong
+              >团队协作能力强，沟通协调良好，学习能力强，工作认真负责
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 1rem">
+        <h2>能力扩展</h2>
+        <p>
+          关注性能优化、可访问性与用户体验设计，具备独立搭建并工程化交付小型到中型项目的能力，能够在团队中承担架构设计、代码评审与持续集成实践。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © ZFH · 技术博客 <span class="site-version">v1.0.0</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const toggle = document.getElementById("themeToggle");
+        function setTheme(mode) {
+          document.body.classList.toggle("day", mode === "day");
+          document.body.classList.toggle("night", mode === "night");
+          localStorage.setItem("theme", mode);
+          toggle.checked = mode === "day";
+        }
+        function initTheme() {
+          const stored = localStorage.getItem("theme");
+          if (stored === "day" || stored === "night") {
+            setTheme(stored);
+            return;
+          }
+          const hour = new Date().getHours();
+          const isDay = hour >= 7 && hour < 19;
+          setTheme(isDay ? "day" : "night");
+        }
+        toggle.addEventListener("change", function () {
+          setTheme(toggle.checked ? "day" : "night");
+        });
+        initTheme();
+      })();
+    </script>
+  </body>
+</html>

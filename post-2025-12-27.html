@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>理解单测 · 2025-12-27</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <div class="avatar">Z</div>
+          <div>
+            <h1>Z先生的博客</h1>
+            <p class="lead">学习笔记汇总。</p>
+          </div>
+        </div>
+        <nav class="nav-group">
+          <a href="index.html">封面</a>
+          <a href="home.html">主页</a>
+          <a href="posts.html" aria-current="page">学习笔记</a>
+          <a href="hobbies.html">爱好</a>
+          <a href="skills.html">技能</a>
+        </nav>
+        <div class="theme-switch-container">
+          <input
+            type="checkbox"
+            id="themeToggle"
+            class="theme-switch"
+            aria-label="切换主题"
+          />
+          <label
+            for="themeToggle"
+            class="theme-switch-label"
+            aria-hidden="true"
+          ></label>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <article class="card article">
+        <h1>理解单测</h1>
+        <div class="post-meta">2025-12-27 · 阅读约 2 分钟</div>
+        <p>
+          单元测试是以最小粒度验证代码行为的一种方式。它帮助我们在重构时保持信心，并作为文档说明期望行为。
+        </p>
+        <h2>为什么要写单测</h2>
+        <p>单测可以捕获回归、明确函数契约，并且在复杂系统中提升维护性。</p>
+        <h2>实用建议</h2>
+        <ul>
+          <li>保持测试快速且独立。</li>
+          <li>使用可读的断言并测试边界条件。</li>
+          <li>优先测试公共接口而非实现细节。</li>
+        </ul>
+        <p><a class="btn" href="posts.html">返回学习笔记</a></p>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © ZFH · 技术博客 <span class="site-version">v1.0.0</span>
+      </div>
+      <footer>
+        <div class="wrap">
+          © ZFH · 技术博客 <span class="site-version">v1.0.0</span>
+        </div>
+      </footer>
+      <script>
+        (function () {
+          const toggle = document.getElementById("themeToggle");
+          function setTheme(mode) {
+            document.body.classList.toggle("day", mode === "day");
+            document.body.classList.toggle("night", mode === "night");
+            localStorage.setItem("theme", mode);
+            toggle.checked = mode === "day";
+          }
+          function initTheme() {
+            const stored = localStorage.getItem("theme");
+            if (stored === "day" || stored === "night") {
+              setTheme(stored);
+              return;
+            }
+            const hour = new Date().getHours();
+            const isDay = hour >= 7 && hour < 19;
+            setTheme(isDay ? "day" : "night");
+          }
+          toggle.addEventListener("change", function () {
+            setTheme(toggle.checked ? "day" : "night");
+          });
+          initTheme();
+        })();
+      </script>
+    </footer>
+  </body>
+</html>

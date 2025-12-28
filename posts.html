@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="ZFH 的学习笔记：记录学习过程、要点与实践示例。"
+    />
+    <title>学习笔记 · 技术博客 · ZFH</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <div class="avatar">Z</div>
+          <div>
+            <h1>Z先生的博客</h1>
+            <p class="lead">学习笔记汇总，按时间与主题整理。</p>
+          </div>
+        </div>
+        <nav class="nav-group">
+          <a href="index.html">封面</a>
+          <a href="home.html">主页</a>
+          <a href="posts.html" aria-current="page">学习笔记</a>
+          <a href="hobbies.html">爱好</a>
+          <a href="skills.html">技能</a>
+        </nav>
+        <form
+          class="search"
+          action="posts.html"
+          method="get"
+          role="search"
+          style="margin-left: 0.8rem"
+        >
+          <input name="q" placeholder="搜索笔记" aria-label="搜索笔记" />
+        </form>
+        <div class="theme-switch-container">
+          <input
+            type="checkbox"
+            id="themeToggle"
+            class="theme-switch"
+            aria-label="切换主题"
+          />
+          <label
+            for="themeToggle"
+            class="theme-switch-label"
+            aria-hidden="true"
+          ></label>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>学习笔记</h2>
+        <div class="posts" style="margin-top: 0.8rem">
+          <!-- 本地草稿笔记管理（增删改查，保存在 localStorage） -->
+          <div id="local-notes-app" style="grid-column: 1/-1">
+            <div class="card" style="margin-bottom: 0.8rem">
+              <h3>我的草稿笔记（本地）</h3>
+              <form id="noteForm" class="note-form">
+                <input type="hidden" id="noteId" />
+                <div>
+                  <input
+                    id="noteTitle"
+                    placeholder="标题"
+                    required
+                    style="
+                      width: 100%;
+                      padding: 0.5rem;
+                      border-radius: 6px;
+                      border: 1px solid rgba(0, 0, 0, 0.08);
+                    "
+                  />
+                </div>
+                <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem">
+                  <input
+                    id="noteDate"
+                    type="date"
+                    style="
+                      padding: 0.45rem;
+                      border-radius: 6px;
+                      border: 1px solid rgba(0, 0, 0, 0.08);
+                    "
+                  />
+                  <input
+                    id="noteReading"
+                    placeholder="阅读分钟（可选）"
+                    style="
+                      padding: 0.45rem;
+                      border-radius: 6px;
+                      border: 1px solid rgba(0, 0, 0, 0.08);
+                    "
+                  />
+                </div>
+                <div style="margin-top: 0.5rem">
+                  <textarea
+                    id="noteExcerpt"
+                    rows="3"
+                    placeholder="摘要"
+                    style="
+                      width: 100%;
+                      padding: 0.5rem;
+                      border-radius: 6px;
+                      border: 1px solid rgba(0, 0, 0, 0.08);
+                    "
+                  ></textarea>
+                </div>
+                <div style="margin-top: 0.6rem; display: flex; gap: 0.6rem">
+                  <button type="submit" class="btn">保存笔记</button>
+                  <button
+                    type="button"
+                    id="noteCancel"
+                    class="btn"
+                    style="background: #f3f4f6; color: #111"
+                  >
+                    取消
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div id="localNotesList" class="note-list"></div>
+          </div>
+
+          <article class="post-card">
+            <h3><a href="post-2025-12-27.html">理解单测 — 2025-12-27</a></h3>
+            <div class="post-meta">2025-12-27 · 阅读 1 分钟</div>
+            <p class="excerpt">
+              概述单元测试的目的、常见模式与实践。包含示例与简单断言介绍。
+            </p>
+            <p style="margin-top: 0.6rem">
+              <a class="btn" href="post-2025-12-27.html">阅读全文</a>
+            </p>
+          </article>
+
+          <!-- 模板：复制下面的 article.post-card 来添加更多学习笔记 -->
+          <!--
+          <article class="post-card">
+            <h3><a href="#">笔记标题 — YYYY-MM-DD</a></h3>
+            <div class="post-meta">YYYY-MM-DD · 阅读 X 分钟</div>
+            <p class="excerpt">笔记摘要或简短说明。</p>
+            <p style="margin-top:0.6rem"><a class="btn" href="#">阅读全文</a></p>
+          </article>
+          -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © ZFH · 技术博客 <span class="site-version">v1.0.0</span>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        const toggle = document.getElementById("themeToggle");
+        function setTheme(mode) {
+          document.body.classList.toggle("day", mode === "day");
+          document.body.classList.toggle("night", mode === "night");
+          localStorage.setItem("theme", mode);
+          toggle.checked = mode === "day";
+        }
+        function initTheme() {
+          const stored = localStorage.getItem("theme");
+          if (stored === "day" || stored === "night") {
+            setTheme(stored);
+            return;
+          }
+          const hour = new Date().getHours();
+          const isDay = hour >= 7 && hour < 19;
+          setTheme(isDay ? "day" : "night");
+        }
+        toggle.addEventListener("change", function () {
+          setTheme(toggle.checked ? "day" : "night");
+        });
+        initTheme();
+      })();
+    </script>
+    <script>
+      (function () {
+        // 本地笔记 CRUD（localStorage）
+        const KEY = "zfh_local_notes_v1";
+
+        function uid() {
+          return (
+            Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+          );
+        }
+
+        function loadNotes() {
+          return JSON.parse(localStorage.getItem(KEY) || "[]");
+        }
+        function saveNotes(notes) {
+          localStorage.setItem(KEY, JSON.stringify(notes));
+        }
+
+        const form = document.getElementById("noteForm");
+        const noteId = document.getElementById("noteId");
+        const titleEl = document.getElementById("noteTitle");
+        const dateEl = document.getElementById("noteDate");
+        const readingEl = document.getElementById("noteReading");
+        const excerptEl = document.getElementById("noteExcerpt");
+        const listEl = document.getElementById("localNotesList");
+        const cancelBtn = document.getElementById("noteCancel");
+
+        function render() {
+          const notes = loadNotes().sort((a, b) => b.created - a.created);
+          if (!notes.length) {
+            listEl.innerHTML =
+              '<p style="color:var(--muted)">暂无本地草稿。在上方创建新的笔记。</p>';
+            return;
+          }
+          listEl.innerHTML = notes
+            .map((n) => {
+              const reading = n.reading ? " · 阅读 " + n.reading + " 分钟" : "";
+              return `<article class="post-card" data-id="${n.id}">
+              <h3>${escapeHtml(n.title)} — ${n.date || ""}</h3>
+              <div class="post-meta">${n.date || ""}${reading}</div>
+              <p class="excerpt">${escapeHtml(n.excerpt || "")}</p>
+              <div style="margin-top:0.6rem;display:flex;gap:0.5rem" class="note-actions">
+                <button class="btn" data-action="edit">编辑</button>
+                <button class="btn" data-action="export" style="background:#10b981">导出</button>
+                <button class="btn" data-action="delete" style="background:#ff6b6b">删除</button>
+              </div>
+            </article>`;
+            })
+            .join("");
+          listEl.querySelectorAll("button[data-action]").forEach((btn) => {
+            btn.addEventListener("click", onNoteAction);
+          });
+        }
+
+        function onNoteAction(e) {
+          const action = e.currentTarget.getAttribute("data-action");
+          const article = e.currentTarget.closest("article.post-card");
+          const id = article && article.getAttribute("data-id");
+          if (!id) return;
+          const notes = loadNotes();
+          const idx = notes.findIndex((x) => x.id === id);
+          if (idx < 0) return;
+          if (action === "edit") {
+            const n = notes[idx];
+            noteId.value = n.id;
+            titleEl.value = n.title || "";
+            dateEl.value = n.date || "";
+            readingEl.value = n.reading || "";
+            excerptEl.value = n.excerpt || "";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (action === "export") {
+            const n = notes[idx];
+            doExport(n);
+          } else if (action === "delete") {
+            if (!confirm("确认删除此草稿？")) return;
+            notes.splice(idx, 1);
+            saveNotes(notes);
+            render();
+          }
+        }
+
+        // 将草稿导出为独立 HTML 文件并触发浏览器下载
+        function slugify(s) {
+          return (s || "")
+            .toString()
+            .toLowerCase()
+            .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "-")
+            .replace(/^-+|-+$/g, "")
+            .slice(0, 60);
+        }
+
+        function doExport(n) {
+          const title = n.title || "未命名";
+          const date = n.date || new Date().toISOString().slice(0, 10);
+          const slug = slugify(title) || "post";
+          const fileName = `post-${date}-${slug}.html`;
+          const content = `<!DOCTYPE html>\n<html lang="zh-CN">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width,initial-scale=1" />\n    <title>${escapeHtml(
+            title
+          )} · ZFH</title>\n    <link rel="stylesheet" href="styles.css" />\n  </head>\n  <body>\n    <header>\n      <div class="wrap">\n        <div class="brand">\n          <div class="avatar">Z</div>\n          <div>\n            <h1>Z先生的博客</h1>\n          </div>\n        </div>\n      </div>\n    </header>\n    <main class="wrap">\n      <article class=\\"card\\">\n        <h2>${escapeHtml(
+            title
+          )}</h2>\n        <div class=\\"post-meta\\">${date}</div>\n        <div class=\\"excerpt\\">${escapeHtml(
+            n.excerpt || ""
+          )}</div>\n      </article>\n    </main>\n    <footer>\n      <div class=\\"wrap\\">© ZFH · 技术博客</div>\n    </footer>\n  </body>\n</html>`;
+          const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        }
+
+        form.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          const notes = loadNotes();
+          const id = noteId.value || uid();
+          const payload = {
+            id,
+            title: titleEl.value.trim() || "未命名",
+            date: dateEl.value || new Date().toISOString().slice(0, 10),
+            reading: readingEl.value.trim(),
+            excerpt: excerptEl.value.trim(),
+            created: Date.now(),
+          };
+          const exists = notes.findIndex((n) => n.id === id);
+          if (exists >= 0)
+            notes[exists] = Object.assign(notes[exists], payload);
+          else notes.push(payload);
+          saveNotes(notes);
+          form.reset();
+          noteId.value = "";
+          render();
+        });
+
+        cancelBtn.addEventListener("click", function () {
+          form.reset();
+          noteId.value = "";
+        });
+
+        function escapeHtml(s) {
+          return String(s).replace(/[&<>\"']/g, function (c) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[c];
+          });
+        }
+
+        // 初始化日期默认值为今天
+        dateEl.value = new Date().toISOString().slice(0, 10);
+        render();
+      })();
+    </script>
+  </body>
+</html>

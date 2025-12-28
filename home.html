@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="ZFH 的技术博客：记录工程实践、技巧与学习笔记。"
+    />
+    <title>技术博客 · ZFH</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <div class="avatar">Z</div>
+          <div>
+            <h1>Z先生的博客</h1>
+            <p class="lead">记录工程实践、技巧与学习笔记。</p>
+          </div>
+        </div>
+        <nav class="nav-group">
+          <a href="index.html">封面</a>
+          <a href="home.html" aria-current="page">主页</a>
+          <a href="posts.html">学习笔记</a>
+          <a href="hobbies.html">爱好</a>
+          <a href="skills.html">技能</a>
+        </nav>
+        <form
+          class="search"
+          action="posts.html"
+          method="get"
+          role="search"
+          style="margin-left: 0.8rem"
+        >
+          <input
+            name="q"
+            placeholder="搜索笔记（示例）"
+            aria-label="搜索笔记"
+          />
+        </form>
+        <div class="theme-switch-container">
+          <input
+            type="checkbox"
+            id="themeToggle"
+            class="theme-switch"
+            aria-label="切换主题"
+          />
+          <label
+            for="themeToggle"
+            class="theme-switch-label"
+            aria-hidden="true"
+          ></label>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="grid cols-2">
+        <!-- 左栏：自我介绍 -->
+        <section class="card">
+          <div style="display: flex; gap: 1rem; align-items: flex-start">
+            <div class="avatar">Z</div>
+            <div>
+              <h2>自我介绍</h2>
+              <p class="section-sub">
+                你好，我是
+                ZFH。喜欢跑步、折腾小项目，偶尔写点文字与摄影。这个小站用来记录想法与作品。
+              </p>
+            </div>
+          </div>
+
+          <div style="margin-top: 0.8rem">
+            <h3 class="section-title">技能与专长</h3>
+            <div class="section-sub">
+              <ul style="margin: 0; padding-left: 1.1rem">
+                <li>语言：HTML、CSS、JavaScript；了解 C、C++、Python</li>
+                <li>框架：熟悉 Vue 3 与现代前端框架开发</li>
+                <li>工程化：熟练使用 Vite、Vite 插件与 Git 工作流</li>
+                <li>数据库：精通 SQL Server，擅长设计与性能优化</li>
+                <li>
+                  平台与工具：熟悉 Harmony OS、ArkTS/ArkUI 与 DevEco Studio
+                </li>
+                <li>网络与协作：扎实的计算机网络知识、团队协作与沟通能力</li>
+              </ul>
+            </div>
+            <p style="margin-top: 0.6rem">
+              <a class="btn" href="skills.html">查看我的技能与能力 →</a>
+            </p>
+          </div>
+        </section>
+
+        <!-- 右栏：跳转到爱好页面 + 联系卡片 -->
+        <aside>
+          <section class="card">
+            <h2>爱好</h2>
+            <p class="section-sub">爱好内容已另开页面，点击查看：</p>
+            <p><a class="btn" href="hobbies.html">前往 爱好页面 →</a></p>
+          </section>
+
+          <section class="card" style="margin-top: 1rem">
+            <h2>联系我</h2>
+            <p class="section-sub">
+              需要合作、留言或交流，可以通过下列方式联系我：
+            </p>
+            <div class="contact">
+              <div style="margin-bottom: 0.45rem">
+                ✉️ <a href="mailto:2422060724@qq.com">2422060724@qq.com</a>
+              </div>
+              <div>
+                社交：<a href="#">QQ:2422060724</a> ·
+                <a href="#">GitHub:fanghaoZZ</a>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- 额外内容区域（简化：仅保留标题与时间） -->
+      <div style="margin-top: 1rem">
+        <section class="card">
+          <h2>项目经历</h2>
+          <div class="posts" style="margin-top: 0.6rem">
+            <article class="post-card">
+              <h3>
+                <a href="projects.html#netease-comments">网易云评论爬虫</a>
+              </h3>
+              <div class="post-meta">时间：2023</div>
+            </article>
+
+            <article class="post-card">
+              <h3>
+                <a href="projects.html#contract-management">合同违约管理系统</a>
+              </h3>
+              <div class="post-meta">时间：2024</div>
+            </article>
+
+            <article class="post-card">
+              <h3><a href="projects.html#internet-cafe">网吧管理系统</a></h3>
+              <div class="post-meta">时间：2023</div>
+            </article>
+
+            <article class="post-card">
+              <h3>
+                <a href="projects.html#openharmony-cooking"
+                  >基于 OpenHarmony 的爱做饭 APP</a
+                >
+              </h3>
+              <div class="post-meta">时间：2024</div>
+            </article>
+
+            <article class="post-card">
+              <h3>
+                <a href="projects.html#body-measurement"
+                  >人体尺寸测量与试衣视频项目</a
+                >
+              </h3>
+              <div class="post-meta">时间：2023</div>
+            </article>
+          </div>
+          <p style="margin-top: 0.8rem">
+            <a class="btn" href="projects.html">更多项目 →</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        © ZFH · 技术博客 <span class="site-version">v1.0.0</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const toggle = document.getElementById("themeToggle");
+        function setTheme(mode) {
+          document.body.classList.toggle("day", mode === "day");
+          document.body.classList.toggle("night", mode === "night");
+          localStorage.setItem("theme", mode);
+          toggle.checked = mode === "day";
+        }
+        function initTheme() {
+          const stored = localStorage.getItem("theme");
+          if (stored === "day" || stored === "night") {
+            setTheme(stored);
+            return;
+          }
+          const hour = new Date().getHours();
+          const isDay = hour >= 7 && hour < 19;
+          setTheme(isDay ? "day" : "night");
+        }
+        toggle.addEventListener("change", function () {
+          setTheme(toggle.checked ? "day" : "night");
+        });
+        initTheme();
+      })();
+    </script>
+  </body>
+</html>
